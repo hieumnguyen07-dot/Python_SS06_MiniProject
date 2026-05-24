@@ -1,0 +1,128 @@
+qty_laptop = 0
+qty_phone = 0
+qty_tablet = 0
+
+while True:
+    # Hiển thị Menu Tương tác
+    print("\n--- HỆ THỐNG QUẢN LÝ KHO ---")
+    print("1. Xem báo cáo tồn kho hiện tại")
+    print("2. Thực hiện Nhập kho")
+    print("3. Thực hiện Xuất kho")
+    print("4. Cảnh báo hàng tồn kho thấp")
+    print("0. Thoát chương trình")
+    print("----------------------------")
+    
+    choice = input("Vui lòng chọn chức năng (0-4): ")
+    if choice == '0':
+        print("Đã thoát chương trình. Tạm biệt!")
+        break
+        
+    elif choice == '1':
+        print("\nBÁO CÁO TỒN KHO HÌNH ẢNH")
+        
+        print(f"Laptop ({qty_laptop}): ", end="")
+        for i in range(qty_laptop):
+            print("*", end="")
+        print()
+        
+        print(f"Phone ({qty_phone}): ", end="")
+        for i in range(qty_phone):
+            print("*", end="")
+        print()
+        
+        print(f"Tablet ({qty_tablet}): ", end="")
+        for i in range(qty_tablet):
+            print("*", end="")
+        print()
+        
+    elif choice == '2':
+        while True:
+            print("\n--- Chọn mặt hàng muốn NHẬP KHO ---")
+            print("1. Laptop")
+            print("2. Phone")
+            print("3. Tablet")
+            item_choice = input("Nhập lựa chọn của bạn (1-3): ")
+            
+            if item_choice in ['1', '2', '3']:
+                break
+            print("Lựa chọn không hợp lệ! Vui lòng chọn lại từ 1 đến 3.")
+            
+        while True:
+            input_qty = int(input("Nhập số lượng muốn nhập kho: "))
+            if input_qty >= 0:
+                break
+            else:
+                print("Lỗi: Số lượng nhập không được nhỏ hơn 0! Vui lòng nhập lại.")
+
+                print("Lỗi: Vui lòng nhập một số nguyên hợp lệ!")
+        
+        if item_choice == '1':
+            qty_laptop += input_qty
+            print(f"Đã nhập thành công {input_qty} Laptop vào kho.")
+        elif item_choice == '2':
+            qty_phone += input_qty
+            print(f"Đã nhập thành công {input_qty} Phone vào kho.")
+        elif item_choice == '3':
+            qty_tablet += input_qty
+            print(f"Đã nhập thành công {input_qty} Tablet vào kho.")
+
+    elif choice == '3':
+        while True:
+            print("\n--- Chọn mặt hàng muốn XUẤT KHO ---")
+            print("1. Laptop")
+            print("2. Phone")
+            print("3. Tablet")
+            item_choice = input("Nhập lựa chọn của bạn (1-3): ")
+            
+            if item_choice in ['1', '2', '3']:
+                break
+            print("Lựa chọn không hợp lệ! Vui lòng chọn lại từ 1 đến 3.")
+            
+        while True:
+            output_qty = int(input("Nhập số lượng muốn xuất kho: "))
+            if output_qty >= 0:
+                break
+            else:
+                    print("Lỗi: Số lượng xuất không được nhỏ hơn 0! Vui lòng nhập lại.")
+            print("Lỗi: Vui lòng nhập một số nguyên hợp lệ!")
+                
+        if item_choice == '1':
+            if output_qty > qty_laptop:
+                print(f"Thao tác thất bại: Không đủ hàng! (Hiện có: {qty_laptop})")
+            else:
+                qty_laptop -= output_qty
+                print(f"Đã xuất thành công {output_qty} Laptop.")
+                
+        elif item_choice == '2':
+            if output_qty > qty_phone:
+                print(f"Thao tác thất bại: Không đủ hàng! (Hiện có: {qty_phone})")
+            else:
+                qty_phone -= output_qty
+                print(f"Đã xuất thành công {output_qty} Phone.")
+                
+        elif item_choice == '3':
+            if output_qty > qty_tablet:
+                print(f"Thao tác thất bại: Không đủ hàng! (Hiện có: {qty_tablet})")
+            else:
+                qty_tablet -= output_qty
+                print(f"Đã xuất thành công {output_qty} Tablet.")
+
+    elif choice == '4':
+        print("\n=== CẢNH BÁO TỒN KHO THẤP (DƯỚI 3 SẢN PHẨM) ===")
+        has_warning = False
+        
+        if qty_laptop < 3:
+            print(f"⚠️ Cảnh báo: Laptop đang ở mức thấp! Số lượng hiện tại: {qty_laptop}")
+            has_warning = True
+        if qty_phone < 3:
+            print(f"⚠️ Cảnh báo: Phone đang ở mức thấp! Số lượng hiện tại: {qty_phone}")
+            has_warning = True
+        if qty_tablet < 3:
+            print(f"⚠️ Cảnh báo: Tablet đang ở mức thấp! Số lượng hiện tại: {qty_tablet}")
+            has_warning = True
+            
+        if not has_warning:
+            print("✅ Tất cả các mặt hàng đều ở mức an toàn (>= 3).")
+
+    else:
+        print("Lựa chọn không hợp lệ! Vui lòng nhập số từ 0 đến 4.")
